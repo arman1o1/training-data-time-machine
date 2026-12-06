@@ -1,0 +1,23 @@
+name: CPU benchmark checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install CPU dependencies
+        run: python -m pip install --index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+      - name: Verify model, interventions, and bundled results
+        run: python -m unittest -v
+      - name: Run one complete benchmark seed
+        run: python benchmark.py --seeds 11 --out "$RUNNER_TEMP/time-machine-run"
