@@ -2,7 +2,7 @@
 
 A fictional wiki teaches a small language model conflicting facts. Remove one article or a whole publisher and see what an independently retrained model answers.
 
-**Try the replay.** Clone or download the repository and open `index.html` in a browser. Pick the Morrow ferry, switch between **One article** and **Whole family**, then inspect the actual training examples. The viewer uses precomputed fits and runs offline.
+**[Open the live replay](https://arman1o1.github.io/training-data-time-machine/).** Pick the Morrow ferry, switch between **One article** and **Whole family**, then inspect the actual training examples. To run offline, clone or download the repository and open `index.html` in a browser. Both versions use the same precomputed fits.
 
 ![The Morrow ferry answer changes from birch to cedar after a publisher is removed.](assets/replay.jpg)
 
